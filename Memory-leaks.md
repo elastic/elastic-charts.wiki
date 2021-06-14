@@ -55,9 +55,9 @@ Selecting the first element under the top-level constructor will show what is ac
 From here we have identified one source of a potential memory leak, we could continue to repeat this tree exploration for other top-level items in the tree to see what other parts of our code could be retaining references to detached DOM nodes or provide more clues to the same issue we already discovered above.
 
 ### Helpful tips for exploring the snapshot
-Hovering over the filename, where applicable, will show you where the code is coming from to better locate and indenfiy which issues to focus on and which to ignore.
+Hovering over the filename, where applicable, will show you where the code is coming from to better locate and indenfiy which issues to focus on and which to ignore. Clicking the link will redirect you to the file source code in the `sources` tab.
 
-![image](https://user-images.githubusercontent.com/19007109/121930386-ed062480-cd07-11eb-9815-6b995c615be7.png)
+![Screen Recording 2021-06-14 at 12 08 07 PM](https://user-images.githubusercontent.com/19007109/121931517-55093a80-cd09-11eb-8b22-f1d26ce36170.jpg)
 
 Hovering over the memory address (i.g. `@1650201`) will show the object preview at that address to dig deeper into the state of the code at a paticular time. This again can be helpful to decide what issues to ignore. These previews are not always available especially when refreshing the page after taking the snapshot, if you desire this ability I would advise taking another snapshot without refreshing the page.
 
