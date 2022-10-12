@@ -1,6 +1,6 @@
 ## Definition
 
-*todo*
+*TODO*
 
 ## Default behavior
 
@@ -127,4 +127,25 @@ no tooltip available
 ### Worldcloud
 
 No tooltip available
+
+## Available configurations
+
+The default behaviour of the tooltip can be configured by changing a set of available parameters in its main configuration component:
+
+```tsx
+<Tooltip type={} />
+```
+*TODO*
+
+
+### Visibility and placement
+
+*TODO*
+
+### External cursor events
+
+*TODO*
+
+
+
 
