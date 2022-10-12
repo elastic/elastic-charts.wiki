@@ -33,7 +33,8 @@ The **VALUE** represents the value on the Y axis of each series. Is formatted us
 
 Shows the entire hierarchy from root to the section below the cursor position for non-linear partition charts
 
-<img width="626" alt="Screenshot 2022-10-12 at 11 47 36" src="https://user-images.githubusercontent.com/1421091/195310631-11ac7608-b5af-41fb-9119-476d646cd6a5.png">
+<img width="628" alt="Screenshot 2022-10-12 at 12 02 07" src="https://user-images.githubusercontent.com/1421091/195313856-3d57ee93-8444-4813-96bf-f9c62db62dfd.png">
+
 
 It shows each section name, formatted via the `nodeLabel` defined in
 ```tsx
@@ -52,20 +53,34 @@ The **ABSOLUTE % VALUE** is visible if a formatter is configured in the `percent
 <Partition percentFormatter={(v: number) => `${d.toFixed(1)}%`}} />
 ```
 
-By default, if present, the **ABSOLUTE % VALUE** is presented within parenthesis right after the the **ABSOLUTE VALUE**: `ABSOLUTE VALUE (ABSOLUTE % VALUE)`.
+By default, if present, the **ABSOLUTE % VALUE** is presented within parenthesis right after the **ABSOLUTE VALUE**: `ABSOLUTE VALUE (ABSOLUTE % VALUE)`.
 
 
 ### Linear partition charts
 
-shows just the information related to the section below the cursor position
+Charts like *flamegraph* and *icicle charts* are called Linear Partition charts. For those charts, we follow the same default pattern described in the [partition charts](#partition_charts) with the exception that we just show only the last element of the hierarchy.
+This behavior is dictated by the fact that such charts can represent a very deep hierarchy and the tooltip will become useless in such a context.
 
-### Bullet graph
+<img width="350" alt="Screenshot 2022-10-12 at 12 05 25" src="https://user-images.githubusercontent.com/1421091/195314737-62b073f4-e936-4961-b8ad-f4c28a338112.png">
 
-Shows the current bullet graph value 
+In the example above, the absolute value is hidden (by returning an empty string in the `valueFormatter` function).
+
+### Goal/Gauge/Bullet graph
+
+<img width="424" alt="Screenshot 2022-10-12 at 12 07 57" src="https://user-images.githubusercontent.com/1421091/195315177-ce74f0e2-1ce5-4088-b55b-369d4576bf36.png">
+
+The value is formatted via:
+```tsx
+<Goal tooltipValueFormatter={(d) => `${d} KB`} .../>
+```
+The label instead is currently hardcoded to `Actual`. This is subject to change in [#1845](https://github.com/elastic/elastic-charts/issues/1845)
 
 ### Heatmap
 
 Shows the 3 dimensions used to represent the data: the two axis values and the cell value
+
+<img width="264" alt="Screenshot 2022-10-12 at 12 15 32" src="https://user-images.githubusercontent.com/1421091/195316796-abc68373-1034-499f-80c3-bc5fd415c18c.png">
+
 
 ### Metric
 
