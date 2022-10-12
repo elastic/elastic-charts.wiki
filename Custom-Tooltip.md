@@ -215,11 +215,7 @@ You can compose the table as in the following example:
                   </div>
                 </div>
               </TooltipTableCell>
-              <TooltipTableCell
-                style={{
-                  textAlign: 'center',
-                }}
-              >
+              <TooltipTableCell style={{ textAlign: 'center' }}>
                 <div style={{ color: value.value < 500 ? '#6092C0' : '#54B399' }}>{value.value > 500 ? `⬆` : `⬇`}</div>
               </TooltipTableCell>
             </TooltipTableRow>
