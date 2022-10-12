@@ -1,8 +1,13 @@
 Welcome to the elastic-charts wiki!
 
-# Contents
-
-- [Anatomy of a visualization]() *todo*
-
-- [Interactions]() *todo*
-  - [Tooltip]() *in progress*
+- [Overview](Overview)
+- Documentation
+  - [Consuming Elastic Charts](Consuming-Elastic-Charts)
+  - [Tooltip](Tooltip)
+    - [Custom Tooltip](Custom-Tooltip)
+  - [Theming](Theming)
+  - [Testing](Testing)
+  - [Continuous integration](Continuous-integration)
+- [Contributing to Elastic Charts](Contributing-to-Elastic-Charts)
+- [FAQ](FAQ)
+- [Memory leaks](Memory-leaks)
