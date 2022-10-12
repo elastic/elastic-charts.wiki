@@ -79,7 +79,7 @@ These are the components that can be reused to render a custom tooltip:
 Except for the `TooltipHeader`, `TooltipFooter` and the `TooltipDivider` all the other components are wrappers around the HTML [`table`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table) element and its children.
 
 
-### TooltipHeader
+## TooltipHeader
 
 The `TooltipHeader` is just a single bold line of text.
 The signature is simple:
@@ -100,13 +100,13 @@ The result is the following:
 <img width="200" alt="Screenshot 2022-10-12 at 16 12 47" src="https://user-images.githubusercontent.com/1421091/195368750-b8772ebb-d00d-44f6-b6e6-94561d5996bc.png">
 
 
-### TooltipTable
+## TooltipTable
 
 A `TooltipTable` renders a simple table by specifying the `items` and `columns` props or by manually composing a table with the provided components to render complex tables
 
 *Please, be aware that you are on a tooltip and the information you should render should be limited to just the essential*
 
-#### TooltipTable with `columns` and `items`
+## TooltipTable with `columns` and `items`
 
 Using the `columns` and `items` props is a simplified way to render such a table. That props accept an array of columns descriptor with the following signatures:
 
@@ -179,7 +179,7 @@ The previous example renders a table like the following:
 <img width="243" alt="Screenshot 2022-10-12 at 16 41 43" src="https://user-images.githubusercontent.com/1421091/195373608-f7a3eb6f-9175-47ac-aacf-38133c6f011c.png">
 
 
-#### Custom TooltipTable
+## Custom TooltipTable
 
 You can also compose a table by yourself with the following set of components:
 - `TooltipTableHeader`
@@ -189,4 +189,65 @@ You can also compose a table by yourself with the following set of components:
   - `TooltipTableCell`
   - `TooltipTableColorCell`
 
+*TODO* add signature
+
+You can compose the table as in the following example:
+```tsx
+<Tooltip
+        customTooltip={({ header, values }) => (
+          <>
+            <TooltipTable>
+              <TooltipTableHeader>
+                <TooltipTableRow>
+                  <TooltipTableCell>Shop</TooltipTableCell>
+                  <TooltipTableCell>Qty</TooltipTableCell>
+                  <TooltipTableCell>Trend</TooltipTableCell>
+                </TooltipTableRow>
+              </TooltipTableHeader>
+              <TooltipTableBody>
+                {values.map((value) => (
+                  <TooltipTableRow>
+                    <TooltipTableCell>{value.label}</TooltipTableCell>
+                    <TooltipTableCell>
+                      <div style={{ width: 100 }}>
+                        <div
+                          style={{
+                            width: `${value.value / 10}%`,
+                            background: value.value < 500 ? '#6092C0' : '#54B399',
+                          }}
+                        >
+                          {value.formattedValue} K
+                        </div>
+                      </div>
+                    </TooltipTableCell>
+                    <TooltipTableCell
+                      style={{
+                        textAlign: 'center',
+                      }}
+                    >
+                      <div style={{ color: value.value < 500 ? '#6092C0' : '#54B399' }}>
+                        {value.value > 500 ? `⬆` : `⬇`}
+                      </div>
+                    </TooltipTableCell>
+                  </TooltipTableRow>
+                ))}
+              </TooltipTableBody>
+              <TooltipTableFooter>
+                <TooltipTableRow>
+                  <TooltipTableCell>Total</TooltipTableCell>
+                  <TooltipTableCell>{values.reduce((s, d) => s + d.value, 0)} K</TooltipTableCell>
+                </TooltipTableRow>
+              </TooltipTableFooter>
+            </TooltipTable>
+            <TooltipFooter>
+              <span style={{ fontWeight: 'normal' }}>Good overall trend 👍</span>
+            </TooltipFooter>
+          </>
+        )}
+      />
+
+```
+
+that renders a table like the following:
+<img width="225" alt="Screenshot 2022-10-12 at 17 26 31" src="https://user-images.githubusercontent.com/1421091/195384397-c2869110-a5e2-4250-82a2-859cc63c2065.png">
 
