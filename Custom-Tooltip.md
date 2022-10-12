@@ -77,12 +77,92 @@ Except for the `TooltipHeader`, `TooltipFooter` and the `TooltipDivider` all the
 
 ### TooltipHeader
 
-
-
+The `TooltipHeader` is just a single bold line of text.
+The signature is simple:
+```ts
   header: TooltipValue<D, SI> | null;
   formatter?: TooltipValueFormatter<D, SI>;
 ```
 
+and can be just like this to render a simple header-only tooltip:
+```tsx
+<Tooltip customTooltip={({header}) =>  <TooltipHeader header={header} formatter={(d) => `X: ${d.formattedValue}`} />} />
+```
+The result is the following:
+<img width="200" alt="Screenshot 2022-10-12 at 16 12 47" src="https://user-images.githubusercontent.com/1421091/195368750-b8772ebb-d00d-44f6-b6e6-94561d5996bc.png">
+
+
+### TooltipTable
+
+A `TooltipTable` renders a simple table by specifying the `items` and `columns` props or by manually composing a table with the provided components to render complex tables
+
+*Please, be aware that you are on a tooltip and the information you should render should be limited to just the essential*
+
+Using the `columns` and `items` props is a simplified way to render such a table. That props accept an array of columns descriptor with the following signatures:
+```ts
+type TooltipTableColumnBase<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> = {
+  /* Identifier for column to be used in callbacks if needed */
+  id?: string;
+  /* ClassName to be applied to table cells within column (i.e. `td` or `th`) */
+  className?: string;
+  /* Table column header */
+  header?: string | ((items: TooltipValue<D, SI>[]) => string);
+  /* Table column footer */
+  footer?: string | ((items: TooltipValue<D, SI>[]) => string);
+  /* Boolean to hide entire column from table */
+  hidden?: boolean | ((items: TooltipValue<D, SI>[]) => boolean);
+  /* Limited styles to apply to table cells within column (i.e. `td` or `th`) */
+  style?: TooltipCellStyle;
+};
+
+interface TooltipTableColumnColor<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier>
+  extends Omit<TooltipTableColumnBase<D, SI>, 'header' | 'footer'> {
+  type: 'color';
+  header?: never;
+  footer?: never;
+}
+
+interface TooltipTableColumnNumber<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier>
+  extends TooltipTableColumnBase<D, SI> {
+  type: 'number';
+  /* Renders column cell element inside a `td` element */
+  cell: (item: TooltipValue<D, SI>) => string | number;
+}
+
+interface TooltipTableColumnText<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier>
+  extends TooltipTableColumnBase<D, SI> {
+  type: 'text';
+  /* Renders column cell element inside a `td` element */
+  cell: (item: TooltipValue<D, SI>) => string;
+}
+
+interface TooltipTableColumnCustom<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier>
+  extends TooltipTableColumnBase<D, SI> {
+  type: 'custom';
+  /* Renders column cell element inside a `td` element */
+  cell: (item: TooltipValue<D, SI>) => ReactNode;
+}
+
+```
+
+In general, you want to define your columns in an object and then pass it to the TooltipTable component like:
+
+```tsx
+const columns: TooltipTableColumn<Datum, XYChartSeriesIdentifier<Datum>>[] = [
+    { type: "color"},
+    { type: "text",  header: 'Shop', footer: 'total', cell: ({label}) => label },
+    { type: "number", header: 'Location', cell: (d) => d.datum?.extra ?? ''},
+    { type: "number", header: 'Qty', footer: (items) => `${items.reduce((s, d) => s + d.value, 0)}`,  cell: (d) => d.value, style: {textAlign: 'right'} },
+];
+...
+
+<Tooltip customTooltip={({values}) =>  <TooltipTable columns={columns} items={values} />} />
+
+```
+An example of this could be:
+
+
+<img width="243" alt="Screenshot 2022-10-12 at 16 41 43" src="https://user-images.githubusercontent.com/1421091/195373608-f7a3eb6f-9175-47ac-aacf-38133c6f011c.png">
 
 
 
