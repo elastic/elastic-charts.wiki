@@ -28,6 +28,9 @@ Two main props are passed to the component (the same props used internally to re
 
 
 Both these props are filled with object that follows this signature:
+<details>
+<summary><i>Type Signature:</i> <code>TooltipValue</code> </summary>
+
 ```ts
 interface TooltipValue<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> {
   /* The label of the tooltip value */
@@ -54,6 +57,7 @@ interface TooltipValue<D extends BaseDatum = Datum, SI extends SeriesIdentifier 
   datum?: D;
 }
 ```
+</details>
 
 You can render your own component, as in this [example](https://elastic.github.io/elastic-charts/?path=/story/sunburst--custom-tooltip&globals=theme:light;background:white&knob-Fallback%20Placements[0]=right&knob-Fallback%20Placements[1]=left&knob-Fallback%20Placements[2]=top&knob-Fallback%20Placements[3]=bottom&knob-Boundary%20Element=default&knob-Custom%20Tooltip=true) but is preferable to maintain the current look-and-feel used by the default tooltip by reusing our set of Tooltip Components.
 
@@ -79,10 +83,14 @@ Except for the `TooltipHeader`, `TooltipFooter` and the `TooltipDivider` all the
 
 The `TooltipHeader` is just a single bold line of text.
 The signature is simple:
+<details>
+<summary><i>Type Signature:</i> <code>TooltipHeader</code></summary>
+
 ```ts
   header: TooltipValue<D, SI> | null;
   formatter?: TooltipValueFormatter<D, SI>;
 ```
+</details>
 
 and can be just like this to render a simple header-only tooltip:
 ```tsx
@@ -98,7 +106,13 @@ A `TooltipTable` renders a simple table by specifying the `items` and `columns` 
 
 *Please, be aware that you are on a tooltip and the information you should render should be limited to just the essential*
 
+#### TooltipTable with `columns` and `items`
+
 Using the `columns` and `items` props is a simplified way to render such a table. That props accept an array of columns descriptor with the following signatures:
+
+<details>
+<summary><i>Type Signature:</i> <code>TooltipTableColumnBase</code>, <code>TooltipTableColumnColor</code>, <code>TooltipTableColumnNumber</code>, <code>TooltipTableColumnText</code>, <code>TooltipTableColumnCustom</code></summary>
+
 ```ts
 type TooltipTableColumnBase<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> = {
   /* Identifier for column to be used in callbacks if needed */
@@ -144,6 +158,7 @@ interface TooltipTableColumnCustom<D extends BaseDatum = Datum, SI extends Serie
 }
 
 ```
+</details>
 
 In general, you want to define your columns in an object and then pass it to the TooltipTable component like:
 
@@ -151,7 +166,7 @@ In general, you want to define your columns in an object and then pass it to the
 const columns: TooltipTableColumn<Datum, XYChartSeriesIdentifier<Datum>>[] = [
     { type: "color"},
     { type: "text",  header: 'Shop', footer: 'total', cell: ({label}) => label },
-    { type: "number", header: 'Location', cell: (d) => d.datum?.extra ?? ''},
+    { type: "text", header: 'Location', cell: (d) => d.datum?.extra ?? ''},
     { type: "number", header: 'Qty', footer: (items) => `${items.reduce((s, d) => s + d.value, 0)}`,  cell: (d) => d.value, style: {textAlign: 'right'} },
 ];
 ...
@@ -159,90 +174,19 @@ const columns: TooltipTableColumn<Datum, XYChartSeriesIdentifier<Datum>>[] = [
 <Tooltip customTooltip={({values}) =>  <TooltipTable columns={columns} items={values} />} />
 
 ```
-An example of this could be:
-
+The previous example renders a table like the following:
 
 <img width="243" alt="Screenshot 2022-10-12 at 16 41 43" src="https://user-images.githubusercontent.com/1421091/195373608-f7a3eb6f-9175-47ac-aacf-38133c6f011c.png">
 
 
+#### Custom TooltipTable
+
+You can also compose a table by yourself with the following set of components:
+- `TooltipTableHeader`
+- `TooltipTableBody`
+- `TooltipTableFooter`
+- `TooltipTableRow`
+  - `TooltipTableCell`
+  - `TooltipTableColorCell`
 
 
-## API Docs
-
-
-```ts
-type CustomTooltip<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> = ComponentType<
-  CustomTooltipProps<D, SI>
->;
-```
-
-
-```ts
-interface CustomTooltipProps<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier>
-  extends TooltipInfo<D, SI> {
-  headerFormatter?: TooltipValueFormatter<D, SI>;
-  dir: 'ltr' | 'rtl';
-  backgroundColor: string;
-}
-```
-
-
-```ts
-
-interface TooltipInfo<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> {
-  header: TooltipValue<D, SI> | null;
-  values: TooltipValue<D, SI>[];
-}
-```
-
-
-```ts
-interface TooltipValue<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> {
-  /**
-   * The label of the tooltip value
-   */
-  label: string;
-  /**
-   * The value
-   */
-  value: any;
-  /**
-   * The formatted value to display
-   */
-  formattedValue: string;
-  /**
-   * The mark value
-   */
-  markValue?: number | null;
-  /**
-   * The mark value to display
-   */
-  formattedMarkValue?: string | null;
-  /**
-   * The color of the graphic mark (by default the color of the series)
-   */
-  color: Color;
-  /**
-   * True if the mouse is over the graphic mark connected to the tooltip
-   */
-  isHighlighted: boolean;
-  /**
-   * True if the tooltip is visible, false otherwise
-   */
-  isVisible: boolean;
-  /**
-   * The identifier of the related series
-   */
-  seriesIdentifier: SI;
-  /**
-   * The accessor linked to the current tooltip value
-   */
-  valueAccessor?: Accessor<D>;
-
-  /**
-   * The datum associated with the current tooltip value
-   * Maybe not available
-   */
-  datum?: D;
-}
-``` 
