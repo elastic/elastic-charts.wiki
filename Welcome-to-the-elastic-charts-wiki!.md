@@ -1,4 +1,4 @@
-Welcome to the elastic-charts wiki!
+## Table of contents
 
 - [Overview](Overview)
 - Documentation
