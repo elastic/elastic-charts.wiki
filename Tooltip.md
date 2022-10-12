@@ -1,5 +1,3 @@
-# Tooltip
-
 ## Definition
 
 *todo*
