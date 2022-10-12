@@ -199,9 +199,9 @@ You can compose the table as in the following example:
             <TooltipTable>
               <TooltipTableHeader>
                 <TooltipTableRow>
-                  <TooltipTableCell>Shop</TooltipTableCell>
-                  <TooltipTableCell>Qty</TooltipTableCell>
-                  <TooltipTableCell>Trend</TooltipTableCell>
+                  <TooltipTableCell tagName="th">Shop</TooltipTableCell>
+                  <TooltipTableCell tagName="th">Qty</TooltipTableCell>
+                  <TooltipTableCell tagName="th">Trend</TooltipTableCell>
                 </TooltipTableRow>
               </TooltipTableHeader>
               <TooltipTableBody>
