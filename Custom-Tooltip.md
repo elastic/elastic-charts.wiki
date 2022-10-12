@@ -27,36 +27,34 @@ const yourCustomTooltip: CustomTooltip = ({ header, values }) => {
 
 ## API Docs
 
-## CustomTooltip type
-
-The react component used to render a custom tooltip
-
-<b>Signature:</b>
-
-```typescript
-export declare type CustomTooltip<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> = ComponentType<CustomTooltipProps<D, SI>>;
-```
-<b>References:</b> [BaseDatum](./charts.basedatum.md)<!-- -->, [Datum](./charts.datum.md)<!-- -->, [SeriesIdentifier](./charts.seriesidentifier.md)<!-- -->, [CustomTooltipProps](./charts.customtooltipprops.md)
-
-
 
 ```ts
 type CustomTooltip<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> = ComponentType<
   CustomTooltipProps<D, SI>
 >;
+```
 
+
+```ts
 interface CustomTooltipProps<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier>
   extends TooltipInfo<D, SI> {
   headerFormatter?: TooltipValueFormatter<D, SI>;
   dir: 'ltr' | 'rtl';
   backgroundColor: string;
 }
+```
+
+
+```ts
 
 interface TooltipInfo<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> {
   header: TooltipValue<D, SI> | null;
   values: TooltipValue<D, SI>[];
 }
+```
 
+
+```ts
 interface TooltipValue<D extends BaseDatum = Datum, SI extends SeriesIdentifier = SeriesIdentifier> {
   /**
    * The label of the tooltip value
