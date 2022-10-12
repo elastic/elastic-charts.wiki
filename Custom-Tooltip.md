@@ -249,5 +249,6 @@ You can compose the table as in the following example:
 ```
 
 that renders a table like the following:
+
 <img width="225" alt="Screenshot 2022-10-12 at 17 26 31" src="https://user-images.githubusercontent.com/1421091/195384397-c2869110-a5e2-4250-82a2-859cc63c2065.png">
 
