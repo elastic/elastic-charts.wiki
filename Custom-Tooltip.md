@@ -194,57 +194,50 @@ You can also compose a table by yourself with the following set of components:
 You can compose the table as in the following example:
 ```tsx
 <Tooltip
-        customTooltip={({ header, values }) => (
-          <>
-            <TooltipTable>
-              <TooltipTableHeader>
-                <TooltipTableRow>
-                  <TooltipTableCell tagName="th">Shop</TooltipTableCell>
-                  <TooltipTableCell tagName="th">Qty</TooltipTableCell>
-                  <TooltipTableCell tagName="th">Trend</TooltipTableCell>
-                </TooltipTableRow>
-              </TooltipTableHeader>
-              <TooltipTableBody>
-                {values.map((value) => (
-                  <TooltipTableRow>
-                    <TooltipTableCell>{value.label}</TooltipTableCell>
-                    <TooltipTableCell>
-                      <div style={{ width: 100 }}>
-                        <div
-                          style={{
-                            width: `${value.value / 10}%`,
-                            background: value.value < 500 ? '#6092C0' : '#54B399',
-                          }}
-                        >
-                          {value.formattedValue} K
-                        </div>
-                      </div>
-                    </TooltipTableCell>
-                    <TooltipTableCell
-                      style={{
-                        textAlign: 'center',
-                      }}
-                    >
-                      <div style={{ color: value.value < 500 ? '#6092C0' : '#54B399' }}>
-                        {value.value > 500 ? `⬆` : `⬇`}
-                      </div>
-                    </TooltipTableCell>
-                  </TooltipTableRow>
-                ))}
-              </TooltipTableBody>
-              <TooltipTableFooter>
-                <TooltipTableRow>
-                  <TooltipTableCell>Total</TooltipTableCell>
-                  <TooltipTableCell>{values.reduce((s, d) => s + d.value, 0)} K</TooltipTableCell>
-                </TooltipTableRow>
-              </TooltipTableFooter>
-            </TooltipTable>
-            <TooltipFooter>
-              <span style={{ fontWeight: 'normal' }}>Good overall trend 👍</span>
-            </TooltipFooter>
-          </>
-        )}
-      />
+  customTooltip={({ header, values }) => (
+    <>
+      <TooltipTable>
+        <TooltipTableHeader>
+          <TooltipTableRow>
+            <TooltipTableCell tagName="th">Shop</TooltipTableCell>
+            <TooltipTableCell tagName="th">Qty</TooltipTableCell>
+            <TooltipTableCell tagName="th">Trend</TooltipTableCell>
+          </TooltipTableRow>
+        </TooltipTableHeader>
+        <TooltipTableBody>
+          {values.map((value) => (
+            <TooltipTableRow>
+              <TooltipTableCell>{value.label}</TooltipTableCell>
+              <TooltipTableCell>
+                <div style={{ width: 100 }}>
+                  <div style={{ width: `${value.value / 10}%`, background: value.value < 500 ? '#6092C0' : '#54B399' }}>
+                    {value.formattedValue} K
+                  </div>
+                </div>
+              </TooltipTableCell>
+              <TooltipTableCell
+                style={{
+                  textAlign: 'center',
+                }}
+              >
+                <div style={{ color: value.value < 500 ? '#6092C0' : '#54B399' }}>{value.value > 500 ? `⬆` : `⬇`}</div>
+              </TooltipTableCell>
+            </TooltipTableRow>
+          ))}
+        </TooltipTableBody>
+        <TooltipTableFooter>
+          <TooltipTableRow>
+            <TooltipTableCell>Total</TooltipTableCell>
+            <TooltipTableCell>{values.reduce((s, d) => s + d.value, 0)} K</TooltipTableCell>
+          </TooltipTableRow>
+        </TooltipTableFooter>
+      </TooltipTable>
+      <TooltipFooter>
+        <span style={{ fontWeight: 'normal' }}>Good overall trend 👍</span>
+      </TooltipFooter>
+    </>
+  )}
+/>
 
 ```
 
