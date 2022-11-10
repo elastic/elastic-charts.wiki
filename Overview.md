@@ -83,7 +83,7 @@ A spec can be something like the following:
 
 ### Axes
 
-The concept of an axis in this library follow the following constraints:
+The concept of an axis in this library follows the following constraints:
 
 - there is no distinction between x-axis or y-axis.
 - the distinction is between the position of the axis on the chart (top, bottom, left, or right) in relation to the rotation of the chart: A standard horizontal bar chart with a Y axis (for a dependent variable whose values rise to the top) can be supported by left and right axis that will show the Y values, and the bottom and top axes will show the X axis for an independent variable. In contrast, a 90-degree (clockwise-rotated) bar chart, with Y values that spread from left to right, will have a horizontal (bottom/top) axis that shows the Y independent variable and the left/right vertical axis that shows the X variable.
@@ -92,7 +92,7 @@ As a constraint, we allow only one X-axis, but we provide the ability to add mul
 
 ### Dataset Domains
 
-Related to a dataset is the extent of a variable. It usually used to draw the position of the specific value/datum along one axis (vertical or horizontal).
+A domain represents a variable extent in data set. It is usually used to draw the position of the specific value/datum along one axis (vertical or horizontal).
 On a series chart, we always need to have at least two domains, representing the 2 dimensions of the data we are drawing.
 
 ### Data
@@ -190,21 +190,21 @@ export type BarSeriesSpec = SeriesSpec &
   };
 ```
 
-A chart can be feed with data in the following ways:
+A chart can be fed with data in the following ways:
 
 - one series type specification with one `data` props configured.
 - a set of series types with `data` props configured. In these case the data arrays are merged together as the following rules:
   - x values are merged together. If the chart has multiple different `xScaleType`s, the main x scale type is coerced to `ScaleType.Linear` if all the scales are continuous or to `ScaleType.Ordinal` if one scale type is ordinal. Also, a temporal scale is, in specific cases, coerced to linear, so be careful to configure correctly the scales.
   - if there is a specified x domain on the spec, this is used as x domain for that series, and it's merged together with the existing x domains.
-  - specifications with `splitAccessors` are split into different series. Each specification is treated in a separated manner: if you have one chart with 3 series merged to one chart with 1 series, this results in a chart that has each x value split in two (the number of specification used, two charts) than on split is used to accommodate 3 series and the other to accommodate the remaining series. If you want to treat each series in the same way, split your chart before and create 4 different BarSeries specs, so that these are rendered evenly on the x-axis.
-  - bar, area, line series with a `stackAccessor` are stacked together each stacked above their respective group (areas with areas, bars with bars, lines with lines. You cannot mix stacking bars above lines above areas).
+  - specifications with `splitAccessors` are split into different series. Each specification is treated in a separated manner: if you have one chart with 3 series merged to one chart with 1 series, this results in a chart that has each x value split in two (the number of specifications used, two charts) then on split is used to accommodate 3 series and the other to accommodate the remaining series. If you want to treat each series in the same way, split your chart before and create 4 different BarSeries specs, so that these are rendered evenly on the x-axis.
+  - bar, area, and line series with a `stackAccessor` are stacked together each stacked above their respective group (areas with areas, bars with bars, lines with lines. You cannot mix stacking bars above lines above areas).
   - bar series without `stackAccessors` are clustered together for the same x value
   - area and line series, without `stackAccessors` are just drawn each one on their own layer (not stacked nor clustered).
   - the y value is influenced by the following aspects:
     - if there is a specified y domain on the spec, this is used as y domain for that series
     - if no or only one y-axis is specified, each y value is treated as part of the same domain.
     - if there is more than one y-axis (visible or not), the y domains are merged in respect of the same `groupId`. For e.g. two bar charts, and two y-axes, each for a spec, one per bar value. The rendered bar heights are independent of each other, because of the two axes.
-    - if the data are stacked or not. Stacked produce a rendering where the lower bottom of the chart is the previous series y value.
+    - if the data are stacked or not. Stacked produces a rendering where the lower bottom of the chart is the previous series y value.
 
 On the current `Visualize Editor`, you can stack or cluster in the following cases:
 
@@ -213,7 +213,7 @@ On the current `Visualize Editor`, you can stack or cluster in the following cas
 
 ### Multiple charts/Split charts/Small Multiples (phase 2)
 
-Small multiples are created using the `<SmallMultiples>` component, that takes multiple `<splitSeries>` component with the usual element inside. `<splitSeries>` can contain only `BarSeries` `AreaSeries` and `LineSeries` Axis and other configuration need to be configured outside the `splitSeries` element.
+Small multiples are created using the `<SmallMultiples>` component, which takes multiple `<splitSeries>` components with the usual element inside. `<splitSeries>` can contain only `BarSeries` `AreaSeries` and `LineSeries` Axis and other configurations need to be configured outside the `splitSeries` element.
 
 In the case of small multiples, each `splitSeries` computes its own x and y domains. Then the x domains are merged and expanded. The same happens with the main Y domains; they are merged together.
 
