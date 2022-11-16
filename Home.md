@@ -4,7 +4,7 @@ Welcome to the elastic charts wiki!
 
 - [Overview](Overview)
 - Documentation
-  - [Consuming Elastic Charts](Consuming-@elastic-charts)
+  - [Consuming @elastic/charts](Consuming-@elastic-charts)
   - [Tooltip](Tooltip)
     - [Custom Tooltip](Custom-Tooltip)
   - [Theming](Theming)
