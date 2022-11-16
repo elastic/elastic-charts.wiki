@@ -1,6 +1,6 @@
 - [Overview](Overview)
 - Documentation
-  - [Consuming Elastic Charts](Consuming-Elastic-Charts)
+  - [Consuming Elastic Charts](Consuming-@elastic-charts)
   - [Tooltip](Tooltip)
     - [Custom Tooltip](Custom-Tooltip)
   - [Theming](Theming)
