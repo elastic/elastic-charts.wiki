@@ -11,6 +11,7 @@ Welcome to the elastic charts wiki!
 - Contributing
   - [General rules](Contributing-to-Elastic-Charts)
   - [Releasing a new version](Releasing-a-new-version)
+  - [Upgrade @elastic/charts in Kibana](Kibana-dependency-upgrade)
   - [Continuous integration](Continuous-integration)
   - [Testing](Testing)
 - [FAQ](FAQ)
