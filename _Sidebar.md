@@ -4,8 +4,10 @@
   - [Tooltip](Tooltip)
     - [Custom Tooltip](Custom-Tooltip)
   - [Theming](Theming)
-  - [Testing](Testing)
+- Contributing
+  - [General rules](Contributing-to-Elastic-Charts)
+  - [Releasing a new version](Releasing-a-new-version)
   - [Continuous integration](Continuous-integration)
-- [Contributing to Elastic Charts](Contributing-to-Elastic-Charts)
+  - [Testing](Testing)
 - [FAQ](FAQ)
 - [Memory leaks](Memory-leaks)
