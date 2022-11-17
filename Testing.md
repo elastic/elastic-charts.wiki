@@ -87,7 +87,7 @@ To run the test on a specific story name or story group name use `--grep=<slugif
 yarn test:e2e all.test.ts --grep polarized-stacked
 ```
 
-Updating screenshots from CI
+### Updating screenshots from CI
 
 The best way to update screenshots from the baseline is from GitHub directly. Is to post a comment on your pull request with the string `'buildkite update vrt'`.
 
