@@ -96,3 +96,6 @@ The best way to update screenshots from the baseline is from GitHub directly. Is
 This will tell buildkite to run the playwright tests in _update mode_ and commit any updated screenshots **directly** to your pull request.
 
 <img width="1013" alt="image" src="https://user-images.githubusercontent.com/19007109/187287604-0e896e6f-7c02-4adf-b7ad-ec0016d6340d.png">
+
+Alternatively you can update the playwright screenshots in the CI by adding `[update-vrt]` string to the latest commit message (e.g. `chore: update vrt screenshots [update-vrt]`). The commit can contain any of `[update-vrt]`, `[vrt-update]`, `[update-screenshots]`, `[screenshots-update]` to trigger updating vrt screenshots.
+
