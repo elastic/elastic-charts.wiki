@@ -18,3 +18,12 @@ If the upgrade fixes just a specific issue, then you can use a more specific tit
     5. If the breaking changes are relative to a `visual change`, like a different look-and-feel, a different default value on the APIs, etc, please check if the visual change also applies to each chart implementation, describe the visual change on the PR, and ping each chart consumer involved asking to double-check the change, revert that change on the Kibana code if requested. (note: we should write a quick guide on how to test each chart implementation ourselves on a running Kibana instance. Actually, it's not that easy due to the need for a different type of dataset on each specific case, but we should find an easy way to check that)
     6. Merge the PR only when we got a review of each team involved.
     7. Backport the PR if necessary following the `backporting guide`. Do not backport a `major` version into a maintenance branch, just merge it into `master` and the previous `minor` version
+
+
+### FAQ
+
+1. Update the usual failing test DonutChart
+```
+cd x-pack
+node ./scripts/jest.js ./plugins/synthetics/public/legacy_uptime/components/common/charts/donut_chart.test.tsx 
+```
