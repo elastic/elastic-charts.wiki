@@ -25,6 +25,11 @@ Like jenkins we can use a special phrase `buildkite test this` as a PR comment a
 
 We can now update the playwright screenshots in the CI by adding `[update-vrt]` string to the latest commit message (e.g. `chore: update vrt screenshots [update-vrt]`). The commit can contain any of `[update-vrt]`, `[vrt-update]`, `[update-screenshots]`, `[screenshots-update]` to trigger updating vrt screenshots.
 
+An empty commit can be also issued with:
+```
+git commit --allow-empty -m "chore: update vrt screenshots [update-vrt]"
+```
+
 We can also use a special phrase `buildkite update screenshots` or `buildkite update vrt` which will restart the current build with running the playwright tests in update mode.
 
 This will run playwright in update mode and collate all new screenshots across the parallel `Playwright e2e` steps. Once all steps are completed, the new screenshots will be committed directly to the pull request.
