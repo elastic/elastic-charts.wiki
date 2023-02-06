@@ -14,10 +14,10 @@ The `customTooltip` prop accepts a React class component or a stateless function
 ```tsx
 const yourCustomTooltip: CustomTooltip = ({ header, values }) => {
     return (
-      <>
+      <TooltipContainer>
         <TooltipHeader header={header} />
         <TooltipTable columns={columns} items={values} />
-      </>
+      </TooltipContainer>
     );
   };
 ```
@@ -65,6 +65,7 @@ You can render your own component, as in this [example](https://elastic.github.i
 
 These are the components that can be reused to render a custom tooltip:
 
+- `TooltipContainer`
 - `TooltipHeader`
 - `TooltipTable`
   - `TooltipTableHeader`
@@ -78,6 +79,9 @@ These are the components that can be reused to render a custom tooltip:
 
 Except for the `TooltipHeader`, `TooltipFooter` and the `TooltipDivider` all the other components are wrappers around the HTML [`table`](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/table) element and its children.
 
+## TooltipContainer
+
+Is the mandatory root component when you are customizing the tooltip with our set of components.
 
 ## TooltipHeader
 
@@ -94,7 +98,7 @@ The signature is simple:
 
 and can be just like this to render a simple header-only tooltip:
 ```tsx
-<Tooltip customTooltip={({header}) =>  <TooltipHeader header={header} formatter={(d) => `X: ${d.formattedValue}`} />} />
+<Tooltip customTooltip={({header}) =>  <TooltipContainer><TooltipHeader header={header} formatter={(d) => `X: ${d.formattedValue}`} /></TooltipContainer>} />
 ```
 The result is the following:
 <img width="200" alt="Screenshot 2022-10-12 at 16 12 47" src="https://user-images.githubusercontent.com/1421091/195368750-b8772ebb-d00d-44f6-b6e6-94561d5996bc.png">
@@ -171,7 +175,7 @@ const columns: TooltipTableColumn<Datum, XYChartSeriesIdentifier<Datum>>[] = [
 ];
 ...
 
-<Tooltip customTooltip={({values}) =>  <TooltipTable columns={columns} items={values} />} />
+<Tooltip customTooltip={({values}) =>  <TooltipContainer><TooltipTable columns={columns} items={values} /></TooltipContainer>} />
 
 ```
 The previous example renders a table like the following:
@@ -195,7 +199,7 @@ You can compose the table as in the following example:
 ```tsx
 <Tooltip
   customTooltip={({ header, values }) => (
-    <>
+    <TooltipContainer>
       <TooltipTable>
         <TooltipTableHeader>
           <TooltipTableRow>
@@ -231,7 +235,7 @@ You can compose the table as in the following example:
       <TooltipFooter>
         <span style={{ fontWeight: 'normal' }}>Good overall trend 👍</span>
       </TooltipFooter>
-    </>
+    </TooltipContainer>
   )}
 />
 
