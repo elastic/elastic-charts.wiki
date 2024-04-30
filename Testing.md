@@ -63,6 +63,13 @@ If the screenshot differ from the baseline, a test error is raised and a diff im
 
 If a new test is added the test will fail and you must update screenshots, see below.
 
+If you'd like to view the html report, you can run the following command from the `/e2e` directory.
+
+```
+cd e2e
+yarn playwright show-report reports/html
+```
+
 To update all existing screenshot baselines to the new version run:
 
 ```
