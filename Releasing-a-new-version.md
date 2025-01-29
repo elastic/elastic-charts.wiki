@@ -37,6 +37,9 @@ In such case we can simply [`deprecate`](https://docs.npmjs.com/cli/v11/commands
 $ npm deprecate @elastic/charts@69.0.0 "This version is bad because..."
 ```
 
+> [!IMPORTANT]  
+> These commands are run locally, as such, you will need permissions to access the [npm elastic org](https://www.npmjs.com/settings/elastic/packages).
+
 #### Minor issues
 
 No need to `unpublish` or `deprecate` anything in npm, just release a patched version.
