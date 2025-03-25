@@ -106,3 +106,130 @@ This will tell buildkite to run the playwright tests in _update mode_ and commit
 
 Alternatively you can update the playwright screenshots in the CI by adding `[update-vrt]` string to the latest commit message (e.g. `chore: update vrt screenshots [update-vrt]`). The commit can contain any of `[update-vrt]`, `[vrt-update]`, `[update-screenshots]`, `[screenshots-update]` to trigger updating vrt screenshots.
 
+### Testing with React Testing Library
+
+#### Canvas API
+
+The Elastic Charts library uses the Canvas API to work and that is a direct "dependency" which is used also for non-Canvas based charts like the Metric Chart, as it is used for measuring text.
+If tests are running in a browser with the React Testing Library, this is already satisfied, while using a jsdom environment like jest tests will require the additional dev dependency `'jest-canvas-mock'`.
+Once installed make sure to add this entry to your `jest.config.js` file to setup correctly the Canvas API Mock for Jest
+
+```
+setupFiles: ['jest-canvas-mock']
+```
+
+#### Rendering the chart
+
+Elastic Charts looks like a regular React component from the outside, but internally it tries to fit to its container area using the `ResizeObserver` API. This means that 2 rendering cycle are actually required to render a chart, an initial one to setup (it is not technically counted as a full render), and a second one based on the `resize` event from the observer.
+
+This means that a minimal mock of this API is requires when using Jest with jsdom.
+Here's a minimal ResizeObserver mock to be used with a couple of helpers:
+
+```ts
+class ResizeObserverMock {
+  private cb: Function | undefined;
+  constructor(cb: Function) {
+    this.cb = cb;
+  }
+  observe() {
+    setTimeout(() => {
+      this.cb?.([{ contentRect: { width: 500, height: 500 } }]);
+    }, 0);
+  }
+  unobserve() {
+    // do nothing
+  }
+  disconnect() {
+    // do nothing
+  }
+}
+
+let roPrevious: typeof global.ResizeObserver | undefined;
+
+export function setupChartMocks() {
+  roPrevious = global.ResizeObserver;
+  global.ResizeObserver = ResizeObserverMock;
+}
+
+export function cleanChartMocks() {
+  if (roPrevious) {
+    global.ResizeObserver = roPrevious;
+  }
+}
+```
+
+A simple test using the helpers above are as follow:
+
+```ts
+import { render } from '@testing-library/react';
+
+...
+describe('my Elastic Charts tests', () => {
+
+   beforeAll(() => {
+     setupChartMocks();
+     jest.useFakeTimers();
+   });
+
+   afterAll(() => {
+     cleanChartMocks();
+     jest.useRealTimers();
+   });
+
+   async function renderMetricChart(props){
+     const onRenderChange = jest.fn();
+     const result = render(<Chart>
+         <Settings onRenderChange={onRenderChange}>
+           <Metric {...props}/>
+         </Settings>
+     </Chart>);
+     // wait for 1 rAF tick (~16ms)
+     jest.advanceTimersByTime(30);
+     // wait for render complete callback
+     await waitFor(() => expect(onRenderChange).toHaveBeenCalledWith(true));
+     return result;
+   }
+
+   async function renderCanvasChart(props){
+     const onRenderChange = jest.fn();
+     // make sure to enable the "debugState" flag in Settings for a Canvas based chart
+     const result = render(<Chart>
+         <Settings onRenderChange={onRenderChange} debugState={true}>
+           <Partition {...props}/>
+         </Settings>
+     </Chart>);
+     // wait for 1 rAF tick (~16ms)
+     jest.advanceTimersByTime(30);
+     // wait for render complete callback
+     await waitFor(() => expect(onRenderChange).toHaveBeenCalledWith(true));
+     return result;
+   }
+
+  it('tests metric chart', async () => {
+    await renderMetricChart({ data: ...});
+    // i.e. for Metric chart it can be inspected as it's DOM based
+    expect(screen.getByText(...)).toBeInTheDocument();
+  });
+
+  it('tests canvas chart', async () => {
+    const { container } = await renderCanvasChart({ data: ...});
+    
+    const debugConfig = JSON.parse(container.querySelector('.echChartStatus').getAttribute('data-ech-debug-state'));
+    // test the debug state here
+  });
+});
+```
+
+#### Interactions
+
+The issue here is mostly due some conflicts between Jest fake timers and the RTL userEvents API.
+The `userEvents` API uses `setTimeout` internally for complex interactions like `click()` therefore it needs to be either informed of the fake timers, or disable the async nature of this event.
+
+The `userEvents` API provides the `advancedTimers` option to handle this type of problem: https://testing-library.com/docs/user-event/options#advancetimers
+Or as alternative it is possible to completely remove the delay with the `setup` step as follow:
+
+```ts
+const user = userEvent.setup({ delay: null });
+...
+await user.click( ... );
+```
