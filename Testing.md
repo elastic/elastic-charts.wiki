@@ -225,11 +225,10 @@ describe('my Elastic Charts tests', () => {
 The issue here is mostly due some conflicts between Jest fake timers and the RTL userEvents API.
 The `userEvents` API uses `setTimeout` internally for complex interactions like `click()` therefore it needs to be either informed of the fake timers, or disable the async nature of this event.
 
-The `userEvents` API provides the `advancedTimers` option to handle this type of problem: https://testing-library.com/docs/user-event/options#advancetimers
-Or as alternative it is possible to completely remove the delay with the `setup` step as follow:
+The `userEvents` API provides the `advancedTimers` option to handle this type of problem: https://testing-library.com/docs/user-event/options#advancetimers as follow:
 
 ```ts
-const user = userEvent.setup({ delay: null });
+const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
 ...
 await user.click( ... );
 ```
