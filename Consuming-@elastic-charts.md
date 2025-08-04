@@ -48,7 +48,7 @@ import '@elastic/charts/dist/legacy/theme_only_light.css';
 import '@elastic/charts/dist/legacy/theme_only_dark.css';
 ```
 
-> ⚠️ These legacy styles and respective themes will be removed and a future version.
+> ⚠️ These legacy styles and respective themes will be removed in a future version.
 
 ## Importing sass
 
