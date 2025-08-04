@@ -38,15 +38,24 @@ import '@elastic/charts/dist/theme_only_dark.css';
 
 > Note: `@elastic/charts` does not provide custom reset styles. We use and test using reset styles provided by [`eui`](https://github.com/elastic/eui) via the [`EuiProvider`](https://eui.elastic.co/#/utilities/provider).
 
+### Legacy styles
+
+If you desire to continue using our legacy themes (i.e. `AMSTERDAM_LIGHT_THEME`, `LEGACY_LIGHT_THEME`, etc.) you should import the equivalent styles from `/legacy`.
+
+```js
+import '@elastic/charts/dist/legacy/theme_only_light.css';
+// or
+import '@elastic/charts/dist/legacy/theme_only_dark.css';
+```
+
+> ⚠️ These legacy styles and respective themes will be removed and a future version.
+
+## Importing sass
+
 If using Elastic Charts in the same project that is already compiling EUI's Sass (like Kibana), you can import the SASS files directly instead of using the CSS. Just be sure to import Elastic Charts Sass files **after** EUI.
 
 ```scss
-@import './node_modules/@elastic/eui/src/themes/amsterdam/colors_light';
-@import './node_modules/@elastic/eui/src/themes/amsterdam/globals';
-
-@import './node_modules/@elastic/charts/theme_light';
-// or
-@import './node_modules/@elastic/charts/theme_dark';
+@import './node_modules/@elastic/charts/theme.scss';
 ```
 
 # Supported React versions
