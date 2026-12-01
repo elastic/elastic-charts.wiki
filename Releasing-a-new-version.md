@@ -1,7 +1,7 @@
 ## Publish a new Release
 
 A GH Action allows you to create a new release of `@elastic/charts` thanks to semantic-release: the release version and change logs will be automatically generated from the commits available in `main` between the `latest` release tag and the current `HEAD`. This procedure will publish the new version in the NPM registry.
-To release: `Go to Actions` -> `Publish release` -> `Run Workflow` on `main` branch and press Run
+To release: `Go to Actions` -> `Publish a Release` -> `Run Workflow` on `main` branch and press Run
 
 <img width="968" alt="Screenshot 2022-11-16 at 09 55 02" src="https://user-images.githubusercontent.com/1421091/202134578-08e92f22-3a81-4c44-8b2b-c668b1a5764b.png">
 

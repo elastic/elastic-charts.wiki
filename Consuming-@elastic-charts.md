@@ -55,30 +55,13 @@ import '@elastic/charts/dist/legacy/theme_only_dark.css';
 If using Elastic Charts in the same project that is already compiling EUI's Sass (like Kibana), you can import the SASS files directly instead of using the CSS. Just be sure to import Elastic Charts Sass files **after** EUI.
 
 ```scss
-@import './node_modules/@elastic/charts/theme.scss';
+@import './node_modules/@elastic/charts/dist/theme.scss';
 ```
 
 # Supported React versions
 
-By default `@elastic/charts` supports, develops and tests against the version of `react` defined in [`kibana/package.json`](https://github.com/elastic/kibana/blob/main/package.json), most currently `react@^16`.
+`@elastic/charts` supports, develops and tests against the version of `react` defined in [`kibana/package.json`](https://github.com/elastic/kibana/blob/main/package.json), currently React 18: the package declares `react@^18.0` and `react-dom@^18.0` as peer dependencies.
 
-> We understand the desire to use later versions of `react` and we have verified the usage of `@elastic/charts` with `react@^17` and see no perceivable impact. We advice using caution when consuming charts with `react@^17` until kibana is upgraded and we start to develop and test against this latest version, see https://github.com/elastic/kibana/issues/129095.
+# Browser support
 
-# Polyfills
-
-Elastic Charts is transpiled to es5 but requires the `core-js/stable` polyfill for IE11.
-
-If using babel there are two [options](https://github.com/zloirock/core-js/blob/master/docs/2019-03-19-core-js-3-babel-and-a-look-into-the-future.md#babel)
-
-## Option 1 `preferred` - [`@babel/preset-env`](https://github.com/zloirock/core-js/blob/master/docs/2019-03-19-core-js-3-babel-and-a-look-into-the-future.md#babelpreset-env)
-
-Use a `.babelrc` config with the [`usebuiltins`](https://babeljs.io/docs/en/babel-preset-env#usebuiltins) option set to [`'entry'`](https://babeljs.io/docs/en/babel-preset-env#usebuiltins-entry) and the [`corejs`](https://babeljs.io/docs/en/babel-preset-env#corejs) option set to `3`.
-
-## Option 2 - [`@babel/polyfill`](https://github.com/zloirock/core-js/blob/master/docs/2019-03-19-core-js-3-babel-and-a-look-into-the-future.md#babelpolyfill)
-
-Directly import polyfill and runtime.
-
-```js
-import 'core-js/stable';
-import 'regenerator-runtime/runtime';
-```
+Elastic Charts is compiled to ES2022 and targets modern evergreen browsers. Internet Explorer 11 is not supported.

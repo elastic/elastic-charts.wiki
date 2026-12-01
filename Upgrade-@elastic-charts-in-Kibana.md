@@ -5,7 +5,7 @@ Kibana use [RenovateBot](https://docs.renovatebot.com/) to automatically create 
 If the upgrade fixes just a specific issue, then you can use a more specific title like:
 `[TSVB] Fix wrongly display stacked as percentage charts`
 
-2. Apply, at least, the following labels and any other that may apply: `Feature:ElasticCharts`, `dependencies`, `Team: Visualizations`, and the `release_note:skip` if the features/fixes are not directly visible to Kibana
+2. Apply, at least, the following labels and any other that may apply: `Feature:ElasticCharts`, `dependencies`, `Team:Visualizations`, and the `release_note:skip` if the features/fixes are not directly visible to Kibana
 
 2. Check the PR description, in particular, the `Release Notes` to see if everything is correctly reported (I've seen sometimes issues with the `Release Notes` not correctly picked up by the bot). Release notes should be germane to fixes to features related to Kibana, not `@elastic/charts`.
 
@@ -17,13 +17,12 @@ If the upgrade fixes just a specific issue, then you can use a more specific tit
     4. The PR will automatically request the review of every team involved in the changes made, but you can also ping directly the author of the chart implementation.
     5. If the breaking changes are relative to a `visual change`, like a different look-and-feel, a different default value on the APIs, etc, please check if the visual change also applies to each chart implementation, describe the visual change on the PR, and ping each chart consumer involved asking to double-check the change, revert that change on the Kibana code if requested. (note: we should write a quick guide on how to test each chart implementation ourselves on a running Kibana instance. Actually, it's not that easy due to the need for a different type of dataset on each specific case, but we should find an easy way to check that)
     6. Merge the PR only when we got a review of each team involved.
-    7. Backport the PR if necessary following the `backporting guide`. Do not backport a `major` version into a maintenance branch, just merge it into `master` and the previous `minor` version
+    7. Backport the PR if necessary following the `backporting guide`. Do not backport a `major` version into a maintenance branch, just merge it into `main` and the previous `minor` version
 
 
 ### FAQ
 
 1. Update the usual failing test DonutChart
 ```
-cd x-pack
-node ./scripts/jest.js ./plugins/synthetics/public/legacy_uptime/components/common/charts/donut_chart.test.tsx 
+node scripts/jest x-pack/solutions/observability/plugins/uptime/public/legacy_uptime/components/common/charts/donut_chart.test.tsx
 ```

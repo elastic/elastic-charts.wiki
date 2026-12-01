@@ -36,28 +36,26 @@ The rendering pipeline is achieved by revisiting the way a chart library is buil
 That is achieved using the following render function on the main `Chart` component:
 
 ```jsx
-<Provider chartStore={this.chartSpecStore}>
-  <Fragment>
-    <SpecsParser>{this.props.children}</SpecsParser>
-    <ChartResizer />
-    {renderer === 'svg' && <SVGChart />}
-    {renderer === 'canvas' && <CanvasChart />}
-    {renderer === 'canvas_native' && <NativeChart />}
-    <Tooltips />
-  </Fragment>
+// simplified
+<Provider store={this.chartStore}>
+  <ChartStatus />
+  <ChartResizer />
+  <Legend />
+  <SpecsParser>{this.props.children}</SpecsParser>
+  <ChartContainer />
 </Provider>
 ```
 
 Where all the children passed are rendered inside the `SpecsParser`, that signal a state manager that we are updating the specification of the chart, but doesn't render anything.
-The actual rendering is done by one of the rendered like the `ReactChart` that is rendered after the rendering pipeline produced and saved the geometries on the state manager.
+The actual rendering is done by the chart type renderers inside `ChartContainer`, after the rendering pipeline has produced and saved the geometries in the chart store.
 
 A spec can be something like the following:
 
 ```jsx
 <Chart renderer={renderer}>
   <Settings rotation={rotation} />
-  <Axis id="bottom" position={AxisPosition.Bottom} title="Rendering test" />
-  <Axis id="left" position={AxisPosition.Left} />
+  <Axis id="bottom" position={Position.Bottom} title="Rendering test" />
+  <Axis id="left" position={Position.Left} />
   <LineSeries
     id="1"
     yScaleType={ScaleType.Linear}
@@ -211,11 +209,17 @@ On the current `Visualize Editor`, you can stack or cluster in the following cas
 - when adding multiple Y values: each Y value can be stacked (every type) or clustered (only bars)
 - when splitting a series, each series can be stacked (every type) or clustered (only bars)
 
-### Multiple charts/Split charts/Small Multiples (phase 2)
+### Small multiples
 
-Small multiples are created using the `<SmallMultiples>` component, which takes multiple `<splitSeries>` components with the usual element inside. `<splitSeries>` can contain only `BarSeries` `AreaSeries` and `LineSeries` Axis and other configurations need to be configured outside the `splitSeries` element.
+Small multiples are created with one or two `<GroupBy>` specs, which define how the data is grouped, and a `<SmallMultiples>` spec that tiles the chart by those groups (`splitHorizontally`, `splitVertically` or `splitZigzag` reference a `GroupBy` id):
 
-In the case of small multiples, each `splitSeries` computes its own x and y domains. Then the x domains are merged and expanded. The same happens with the main Y domains; they are merged together.
+```jsx
+<Chart>
+  <GroupBy id="region" by={(spec, datum) => datum.region} sort="alphaAsc" />
+  <SmallMultiples splitHorizontally="region" />
+  <BarSeries id="sales" xScaleType={ScaleType.Ordinal} yScaleType={ScaleType.Linear} xAccessor="x" yAccessors={['y']} data={data} />
+</Chart>
+```
 
 ### Color/Style overrides
 
@@ -231,7 +235,7 @@ Return types:
 
 ```ts
 type BarStyleAccessor = (
-  datum: RawDataSeriesDatum,
+  datum: DataSeriesDatum,
   seriesIdentifier: XYChartSeriesIdentifier,
 ) => RecursivePartial<BarSeriesStyle> | Color | null;
 ```
@@ -248,9 +252,10 @@ Return types:
 
 ```ts
 type PointStyleAccessor = (
-  datum: RawDataSeriesDatum,
+  datum: DataSeriesDatum,
   seriesIdentifier: XYChartSeriesIdentifier,
-) => RecursivePartial<PointStyle> | Color | null;
+  isolatedPoint: boolean,
+) => RecursivePartial<Omit<PointStyle, 'visible'>> | Color | null;
 ```
 
 > Note: When overriding bar or point styles be mindful of performance and these accessor functions will be call on every bar/point is every series. Precomputing any expensive task before rendering.

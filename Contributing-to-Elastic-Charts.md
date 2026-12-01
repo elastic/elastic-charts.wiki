@@ -4,15 +4,15 @@
 
 - All commits must follow the [conventional commits](https://www.conventionalcommits.org/en/v1.0.0-beta.2/)
 - [semantic-release](https://semantic-release.gitbook.io) is used as an automated release manager suite.
-  This will automatically publish on NPM on every push on master, will automatically create the changelog and bump the correct semver depending on the commits. To avoid too many new releases, especially in this initial phase of the project, we are going to work against a `dev` branch and then merge on master periodically.
+  When a maintainer runs the [Publish a Release](Releasing-a-new-version) workflow on `main`, it publishes the new version on NPM, updates the changelog and bumps the semver version according to the commits since the last release.
 - Every commit count in the version bump: this means that we can merge a PR with two methods:
   - merge all the PR commit history (please follow the commit convention or squash partial commits)
   - squash and merge all commits using a single commit that follows the conventions.
 
 The following tools are used to ensure this convention:
 
-- `commitlint` hook ensure that you are following correctly the convention,
-- `yarn cz` can be used to start `commitizen` as a cli tool that prompts you with selections and questions to help you in writing a conventional commit.
+- the `Semantic PR` check verifies that the pull request title follows the convention, since it becomes the squash commit title,
+- `pnpm cz` can be used to start `commitizen` as a cli tool that prompts you with selections and questions to help you in writing a conventional commit.
 
 ### PR reviews
 
@@ -77,11 +77,11 @@ The main reason for this practice is that the commit history is used to automati
 
 ## Backporting
 
-In rare cases we may need to patch an existing version of elastic-charts where we are unable to upgrade to the latest master version. In this case we can use the backport npm package, as used in Kibana.
+In rare cases we may need to patch an existing version of elastic-charts where we are unable to upgrade to the latest `main` version. In this case we can use the backport npm package, as used in Kibana.
 
 > Before being able to use the backport cli you must setup you [global config](https://github.com/sqren/backport/blob/master/docs/configuration.md#global-config-backportconfigjson) under `~/.backport/config.json`
 
-To backport a version you should first create the *remote* branch for the target version. For example, if I wanted to target `15.x` with a new feature but master is on `16.x.x`, I would create the branch `15.x` from the latest `v15.x.x` tag, let's say it's `15.4.2`.
+To backport a version you should first create the *remote* branch for the target version. For example, if I wanted to target `15.x` with a new feature but `main` is on `16.x.x`, I would create the branch `15.x` from the latest `v15.x.x` tag, let's say it's `15.4.2`.
 
 ```bash
 git checkout -b 15.x v15.4.2
@@ -98,12 +98,12 @@ From there, run the backport command and follow cli prompts to select code, targ
 
 ```bash
 # use cli to select commit to backport
-yarn backport --branch 15.x
-yarn backport --branch <New Branch Name>
+pnpm backport --branch 15.x
+pnpm backport --branch <New Branch Name>
 
 # specify the pr number to backport
-yarn backport --branch 15.x --pr 1000
-yarn backport --branch <New Branch Name> --pr <PR number to backport>
+pnpm backport --branch 15.x --pr 1000
+pnpm backport --branch <New Branch Name> --pr <PR number to backport>
 ```
 
 > The first time this is run it will fork the repo locally to `~./.backport/repositories/elastic/elastic-charts`
@@ -122,7 +122,7 @@ So the current way to link charts is via `.gz` build file. You’d first build a
 
 ```
 cd ./packages/charts
-yarn build
+pnpm build
 npm pack
 ```
 
@@ -138,7 +138,7 @@ Locate the full path to the created `.gz` file within `packages/charts` and upda
 Then run `bootstrap` in kibana
 
 ```
-yarn kbn bootstrap --no-validate
+pnpm kbn bootstrap --no-validate
 ```
 
 The `--no-validate` flag is required when installing from a local source, otherwise it will throw an error.

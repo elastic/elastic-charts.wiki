@@ -2,29 +2,13 @@ After investigating some memory leaks the following are some helpfull tips on ho
 
 ## To link or not to link
 
-Linking `@elastic/charts` to kibana can surface memory leaks that may not be present in our `storybook` so keep this in mind when investigating leaks and deciding when to link via `yarn link:kibana`.
+Linking `@elastic/charts` to kibana can surface memory leaks that may not be present in our `storybook` so keep this in mind when investigating leaks and deciding when to link it to Kibana, see [Linking to Kibana](Contributing-to-Elastic-Charts#linking-to-kibana).
 
 ## Use incognito 🥸 browser
 The incognito browser disables most if not all extensions that they themselves could have memory leaks and create misleading noise in the memory heap snapshot.
 
-## Comment out redux dev tools
-The redux dev tools extension can create noice when looking at the heap snapshot so it's best to remove this during your investigation. See `packages/charts/src/components/chart.tsx` for code below.
-
-```tsx
-const getMiddlware = (id: string): StoreEnhancer => {
-  const middlware: Middleware<any, any, any>[] = [];
-
-  // if (typeof window !== 'undefined' && (window as any).__REDUX_DEVTOOLS_EXTENSION_COMPOSE__) {
-  //   // eslint-disable-next-line @typescript-eslint/no-unsafe-call
-  //   return (window as any).__REDUX_DEVTOOLS_EXTENSION_COMPOSE__({
-  //     trace: true,
-  //     name: `@elastic/charts (id: ${id})`,
-  //   })(applyMiddleware(...middlware));
-  // }
-
-  return applyMiddleware(...middlware);
-};
-```
+## Keep the redux dev tools off
+The redux dev tools extension retains chart states and adds noise to the heap snapshot. A chart store only connects to it when `process.env.ELASTIC_CHARTS_DEV_MODE` is set (see `createChartStore` in `packages/charts/src/state/chart_state.ts`), so leave that variable unset during your investigation.
 
 ## Preliminary discovery with performance monitor
 
@@ -48,7 +32,7 @@ Once you have identified the items of concern, we can look at each of the items 
 
 ![Image 2021-06-14 at 11 44 25 AM](https://user-images.githubusercontent.com/19007109/121928652-fb534100-cd05-11eb-9082-cb91b3669c68.jpg)
 
-Selecting the first element under the top-level constructor will show what is actually retaining a reference to the detached DOM node. The tree will automatically expand to the exact retainer. This can tend to be a lot of information overload but the key is to look for signs of code that is familier to you. In the examples below it seems the main culprit is `getSettingsSpecSelector` and the `_cache` object used in the `FlatObjectCache` class by `re-reselect`.
+Selecting the first element under the top-level constructor will show what is actually retaining a reference to the detached DOM node. The tree will automatically expand to the exact retainer. This can tend to be a lot of information overload but the key is to look for signs of code that is familier to you. In the examples below it seems the main culprit is `getSettingsSpecSelector` and the `_cache` object used in the `FlatObjectCache` class by `re-reselect`. (This example predates [#2966](https://github.com/elastic/elastic-charts/pull/2966), which replaced `re-reselect` with per-chart selector memos.)
 
 ![image](https://user-images.githubusercontent.com/19007109/121929232-96e4b180-cd06-11eb-9426-e9121e716f09.png)
 
